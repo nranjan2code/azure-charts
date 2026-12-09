@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidance for AI coding agents (and humans) working on **Azure Charts** - a Next.js replica of azurecharts.com backed by refreshable public Azure data.
+Guidance for AI coding agents (and humans) working on **Azure Charts** - a Next.js Azure cloud explorer backed by refreshable public Azure data.
 
 ## Start here
 

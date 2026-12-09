@@ -1,6 +1,6 @@
 # HANDOVER.md
 
-**Project:** Azure Charts - an open replica of azurecharts.com
+**Project:** Azure Charts - a live Azure cloud explorer
 **Location:** `/Users/nisheethranjan/Azure` · GitHub: [nranjan2code/azure-charts](https://github.com/nranjan2code/azure-charts)
 **Handover date:** 2026-12-09
 **State:** feature-complete, building green, and CI-green on GitHub (`ci` workflow runs `npm ci` + `npm run build` on every push and PR). All 16 routes verified (`npm run build` + route smoke tests + browser interaction checks with zero console errors). Hosted on `main` at `origin` (initial commit `8e7b405`).
@@ -62,7 +62,7 @@ One dataset is intentionally **not** snapshotted: SKU-level prices on `/pricing`
 - **Atlas distances** use city-level coordinates, so nearest-region rankings are approximate (accurate at country/region scale).
 - **Solutions** is a query-discovered sample of Microsoft Learn, not an exhaustive Architecture Center catalog.
 - **Lifecycle timelines** only cover the updates feed window (~3 weeks, 200 items).
-- **Customer Stories and the Bot** from the original were not replicated.
+- **Customer Stories and a Bot interface** are not implemented.
 - **`/api/refresh`** runs the pipeline synchronously - fine for self-hosting; on serverless it needs a background job plus revalidation.
 - **Pricing explorer** compares at most 4 regions and shows one 1,000-meter page per region query; it needs network access to the Retail Prices API for live detail.
 - **No automated test suite** yet: verification is `npm run build` (also enforced by the `ci` workflow on every push/PR) + route smoke tests + browser checks.
@@ -87,6 +87,6 @@ One dataset is intentionally **not** snapshotted: SKU-level prices on `/pricing`
 
 None required. `REFRESH_TOKEN` is optional and only lives in the environment - never in the repo.
 
-## 9. Credits
+## 9. Disclaimer
 
-Original Azure Charts by Aleksei Polkovnikov (azurecharts.com). This is an independent, unaffiliated replica built for exploration and learning. Azure and Microsoft Learn are trademarks of Microsoft Corporation.
+Not affiliated with Microsoft. Azure and Microsoft Learn are trademarks of Microsoft Corporation.

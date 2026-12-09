@@ -10,7 +10,7 @@ import type { PaletteEntry } from "@/components/shell/CommandPalette";
 export const metadata: Metadata = {
   title: { default: "Azure Charts · Live Azure cloud explorer", template: "%s · Azure Charts" },
   description:
-    "A live, clarity-focused explorer for the Azure cloud: services, regions, updates, lifecycle, learning and more - an open replica of azurecharts.com.",
+    "A live, clarity-focused explorer for the Azure cloud: services, regions, updates, lifecycle, learning and more.",
   applicationName: "Azure Charts",
 };
 

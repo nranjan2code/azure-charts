@@ -2,7 +2,7 @@
   "name": "azure-charts",
   "version": "1.0.0",
   "private": true,
-  "description": "A live Azure cloud explorer - open replica of azurecharts.com",
+  "description": "A live, clarity-focused explorer for the Microsoft Azure cloud.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

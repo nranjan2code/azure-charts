@@ -42,8 +42,7 @@ export default function AboutPage() {
             <div className="flex items-center gap-2 text-sm font-semibold text-ink"><Sparkles className="h-4 w-4 text-accent" /> The idea</div>
             <p>
               Azure Charts turns the sprawling Azure cloud into legible charts: what changed, where it runs, what it costs,
-              what is coming, what is leaving, and how to learn it. This replica keeps that spirit and rebuilds it as a
-              self-hosted app you can point at real Microsoft endpoints and refresh on your own schedule.
+              what is coming, what is leaving, and how to learn it. It is a self-hosted app you can point at real Microsoft endpoints and refresh on your own schedule.
             </p>
             <p>
               Sections mirror the original: Signals, Services Overview, Heat Maps, Lifecycle, Regions &amp; Presence,
@@ -110,7 +109,6 @@ curl -X POST http://localhost:3000/api/refresh?only=updates`}</pre>
 
           <Card className="p-4 text-[11px] leading-relaxed text-muted">
             <div className="mb-1 font-semibold text-ink">Credits &amp; disclaimer</div>
-            <p>Inspired by <a className="text-accent hover:underline" href="https://azurecharts.com" target="_blank" rel="noreferrer">azurecharts.com</a> by Aleksei Polkovnikov. This is an independent, unaffiliated replica for learning and exploration.</p>
             <p className="mt-2">Not affiliated with Microsoft. Azure, Microsoft Learn and related marks belong to Microsoft Corporation. Prices and SLAs are indicative - verify in official sources.</p>
           </Card>
         </div>

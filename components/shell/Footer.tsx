@@ -15,8 +15,7 @@ export function Footer({ meta }: { meta: Meta }) {
             <span className="text-xs font-bold tracking-[0.14em] text-ink">AZURE CHARTS</span>
           </div>
           <p className="mt-3 max-w-xs text-xs leading-relaxed text-muted">
-            A clarity-focused explorer for the Azure cloud. An open-source replica inspired by azurecharts.com,
-            rebuilt with a live, refreshable open-data pipeline.
+            A clarity-focused explorer for the Azure cloud, built on a live, refreshable open-data pipeline.
           </p>
           <p className="mt-3 text-[11px] text-faint">
             Not affiliated with Microsoft. Azure and Microsoft are trademarks of Microsoft Corporation.
@@ -49,7 +48,7 @@ export function Footer({ meta }: { meta: Meta }) {
       </div>
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-2 px-4 py-4 text-[11px] text-faint sm:px-6">
-          <span>© {new Date().getFullYear()} Azure Charts replica · built for exploration</span>
+          <span>© {new Date().getFullYear()} Azure Charts · built for exploration</span>
           <span className="num">Next.js · open data · refreshable snapshots</span>
         </div>
       </div>
