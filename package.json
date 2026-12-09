@@ -1,0 +1,27 @@
+{
+  "name": "azure-charts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A live Azure cloud explorer - open replica of azurecharts.com",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "refresh": "node scripts/refresh.mjs",
+    "refresh:fast": "node scripts/refresh.mjs --only=updates,status"
+  },
+  "dependencies": {
+    "lucide-react": "^0.545.0",
+    "next": "16.5.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.14",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "tailwindcss": "^4.1.14",
+    "typescript": "^5.7.0"
+  }
+}

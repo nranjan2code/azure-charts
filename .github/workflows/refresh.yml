@@ -1,0 +1,37 @@
+name: refresh-data
+
+on:
+  schedule:
+    - cron: "0 */6 * * *" # every 6 hours
+  workflow_dispatch: {}
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - name: Pull fresh Azure snapshots
+        run: npm run refresh
+        env:
+          AZURE_PRICE_PAGES: 1000 # full retail price sweep; the scan stops at the end of the catalog
+      - name: Commit updated data
+        run: |
+          git config user.name "azure-charts-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "No changes in this refresh."
+          else
+            git commit -m "chore(data): refresh Azure snapshots [skip ci]"
+            git push
+          fi
