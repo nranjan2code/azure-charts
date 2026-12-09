@@ -12,7 +12,7 @@ type ApiResponse = { count?: number; truncated?: boolean; items?: PriceRow[]; er
 
 const MAX_REGIONS = 4;
 
-export function PricingView({ services, regions }: { services: Service[]; regions: Region[] }) {
+export function PricingView({ services, regions, icons = {} }: { services: Service[]; regions: Region[]; icons?: Record<string, string> }) {
   const publicRegions = useMemo(() => regions.filter((r) => r.kind === "public").sort((a, b) => a.name.localeCompare(b.name)), [regions]);
   const regionName = useMemo(() => new Map(publicRegions.map((r) => [r.slug, r.name])), [publicRegions]);
 
@@ -34,6 +34,7 @@ export function PricingView({ services, regions }: { services: Service[]; region
     return services.filter((s) => `${s.name} ${s.family}`.toLowerCase().includes(n)).slice(0, 8);
   }, [services, svcQ]);
 
+  const selectedServiceId = services.find((s) => s.name === serviceName)?.id;
   const regionOptions = useMemo(() => {
     const n = regQ.toLowerCase();
     return publicRegions.filter((r) => !n || `${r.name} ${r.geography}`.toLowerCase().includes(n));
@@ -99,14 +100,20 @@ export function PricingView({ services, regions }: { services: Service[]; region
           <div>
             <div className="mb-1.5 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-faint"><Boxes className="h-3 w-3" /> Service</div>
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex items-center gap-1 rounded-lg border border-accent/40 bg-accent/10 px-2 py-1 text-[11px] font-medium text-accent">{serviceName}</span>
+              <span className="inline-flex items-center gap-1 rounded-lg border border-accent/40 bg-accent/10 px-2 py-1 text-[11px] font-medium text-accent">
+                {selectedServiceId && icons[selectedServiceId] && <img src={icons[selectedServiceId]} alt="" className="h-3.5 w-3.5" />}
+                {serviceName}
+              </span>
             </div>
             <SearchBox value={svcQ} onChange={setSvcQ} placeholder="Change service…" className="mt-2" />
             {svcMatches.length > 0 && (
               <div className="mt-1.5 flex flex-wrap gap-1">
                 {svcMatches.map((s) => (
                   <button key={s.id} onClick={() => { setServiceName(s.name); setSvcQ(""); setShown(24); }} className="rounded-md border border-line bg-surface px-1.5 py-0.5 text-[10px] text-muted transition hover:border-accent/40 hover:text-ink">
-                    {s.name}
+                    <span className="inline-flex items-center gap-1">
+                      {icons[s.id] && <img src={icons[s.id]} alt="" className="h-3 w-3" />}
+                      {s.name}
+                    </span>
                   </button>
                 ))}
               </div>

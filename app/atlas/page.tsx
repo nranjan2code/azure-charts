@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getLearning, getPrices, getRegionCoordinates, getRegions, getUpdates } from "@/lib/data";
+import { getIcons, getLearning, getPrices, getRegionCoordinates, getRegions, getUpdates } from "@/lib/data";
 import { PageHeader } from "@/components/ui";
 import { AtlasView } from "./view";
 
@@ -33,6 +33,7 @@ export default async function AtlasPage({ searchParams }: { searchParams: Promis
           coords={coords}
           productUpdates={items.map((u) => u.products)}
           initial={initial}
+          icons={getIcons().icons}
           mentions={{ updates: items.map((u) => u.title), learning: learning.modules.map((m) => m.title) }}
         />
       </div>

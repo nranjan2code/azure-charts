@@ -22,6 +22,7 @@ export function AtlasView({
   productUpdates,
   initial,
   mentions,
+  icons = {},
 }: {
   services: Service[];
   regions: Region[];
@@ -30,6 +31,7 @@ export function AtlasView({
   productUpdates: string[][];
   initial: Initial;
   mentions: { updates: string[]; learning: string[] };
+  icons?: Record<string, string>;
 }) {
   const [mode, setMode] = useState<Mode>(initial.mode);
   const [serviceId, setServiceId] = useState(initial.serviceId);
@@ -265,7 +267,10 @@ export function AtlasView({
 
   const svcChip = (s: Service) => (
     <button key={s.id} onClick={() => pickService(s.id)} className={`rounded-md border px-2 py-1 text-[10px] transition ${s.id === selectedService?.id ? "border-accent/40 bg-accent/10 text-accent" : "border-line text-muted hover:border-line-strong hover:text-ink"}`}>
-      {s.name}
+      <span className="inline-flex items-center gap-1">
+        {icons[s.id] && <img src={icons[s.id]} alt="" className="h-3 w-3" />}
+        {s.name}
+      </span>
     </button>
   );
   const regChip = (r: Region) => (
@@ -457,7 +462,7 @@ export function AtlasView({
                   </div>
                 )}
                 <div className="flex flex-wrap items-center gap-2">
-                  <Boxes className="h-4 w-4 text-accent" />
+                  {icons[selectedService.id] ? <img src={icons[selectedService.id]} alt="" className="h-5 w-5" /> : <Boxes className="h-4 w-4 text-accent" />}
                   <h2 className="text-lg font-semibold text-ink">{selectedService.name}</h2>
                   <Badge tone="accent">{selectedService.family}</Badge>
                   {officialReach >= publicRegions.length && <Badge tone="good">everywhere</Badge>}
