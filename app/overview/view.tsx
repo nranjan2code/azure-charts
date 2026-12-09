@@ -20,11 +20,13 @@ export function OverviewView({
   regionNames,
   scannedItems,
   initialQuery = "",
+  icons = {},
 }: {
   services: Service[];
   regionNames: Record<string, string>;
   scannedItems: number;
   initialQuery?: string;
+  icons?: Record<string, string>;
 }) {
   const [q, setQ] = useState(initialQuery);
   const [family, setFamily] = useState<string>("all");
@@ -103,9 +105,12 @@ export function OverviewView({
             return (
               <li key={s.id}>
                 <button onClick={() => setSelected(s)} className="grid w-full grid-cols-1 items-center gap-3 px-4 py-2.5 text-left transition hover:bg-surface-2/60 md:grid-cols-[minmax(0,2.2fr)_1.4fr_1fr_0.7fr_24px]">
-                  <span className="min-w-0">
-                    <span className="block truncate text-[13px] font-medium text-ink">{s.name}</span>
-                    <span className="mt-0.5 block truncate text-[10px] text-faint">{s.family} · {s.productCount} products</span>
+                  <span className="flex min-w-0 items-center gap-2">
+                    {icons[s.id] ? <img src={icons[s.id]} alt="" className="h-4 w-4 shrink-0" loading="lazy" /> : <span className="h-4 w-4 shrink-0 rounded-sm border border-line bg-surface-2" />}
+                    <span className="min-w-0">
+                      <span className="block truncate text-[13px] font-medium text-ink">{s.name}</span>
+                      <span className="mt-0.5 block truncate text-[10px] text-faint">{s.family} · {s.productCount} products</span>
+                    </span>
                   </span>
                   <span className="hidden items-center gap-2 md:flex">
                     <span className="h-1.5 w-full max-w-28 overflow-hidden rounded-full bg-surface-2">
@@ -133,7 +138,7 @@ export function OverviewView({
             <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-line bg-bg/90 px-5 py-4 backdrop-blur">
               <div>
                 <div className="flex items-center gap-2">
-                  <Boxes className="h-4 w-4 text-accent" />
+                  {icons[selected.id] ? <img src={icons[selected.id]} alt="" className="h-5 w-5" /> : <Boxes className="h-4 w-4 text-accent" />}
                   <h2 className="text-base font-semibold text-ink">{selected.name}</h2>
                 </div>
                 <div className="mt-1 flex flex-wrap items-center gap-1.5">

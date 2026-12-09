@@ -39,5 +39,9 @@ export const getRegionCoordinates = cache((): Record<string, [number, number]> =
   const doc = read<{ coords?: Record<string, [number, number]> }>("curated/region-coordinates", {});
   return doc.coords || {};
 });
+export const getIcons = cache((): { source: string; icons: Record<string, string> } => {
+  const doc = read<{ source?: string; icons?: Record<string, string> }>("icons", {});
+  return { source: doc.source || "", icons: doc.icons || {} };
+});
 
 export const DATA_DIR = DATA;
