@@ -24,6 +24,7 @@ components/ (shell, ui kit, charts, explorer kit)   lib/ (types, analytics, atla
 
 - **Stack:** Next.js 16 (App Router), React 19, TypeScript (strict), Tailwind CSS v4 via `@tailwindcss/postcss`, `lucide-react` icons. **No chart library** - charts are hand-rolled SVG.
 - **Dynamic pages:** `/overview`, `/regions`, `/updates`, `/learning`, `/atlas` read `?q=` / lens params from `searchParams` (a **Promise** in Next 16). The rest are static with `export const revalidate = 300`.
+- **API routes:** `/api/refresh` (POST runs the data pipeline, GET returns the ledger) and `/api/prices` (live SKU price proxy with a 10-minute data cache).
 
 ## Data rules
 
@@ -32,6 +33,7 @@ components/ (shell, ui kit, charts, explorer kit)   lib/ (types, analytics, atla
 - Keep snapshot payloads normalized and small: aggregate maps, cap samples, strip raw API noise.
 - Curated data (hand-maintained, clearly labeled in the UI) lives in `data/curated/`: `sla.json`, `region-coordinates.json`.
 - After changing a data source, run `npm run refresh --only=<source>` and confirm `data/meta.json` shows `status: "ok"` with a sane count.
+- One deliberate exception to snapshot-only data: SKU-level prices on `/pricing` are queried live through `/api/prices` - the full meter catalog is millions of rows and changes constantly. It is cached for 10 minutes and must never be called from the browser directly.
 
 ## Refresh pipeline facts
 
@@ -49,6 +51,8 @@ components/ (shell, ui kit, charts, explorer kit)   lib/ (types, analytics, atla
 - Reuse `components/ui.tsx` (Card, Badge, Stat, PageHeader, SectionHeader, EmptyState, Meter), `components/explorer.tsx` (SearchBox, Chips, Select, LoadMore, Toolbar, StatStrip) and `components/charts/` before writing anything new.
 - `Chips` renders an "All" button unless `showAll={false}`; use `showAll={false}` for pure mode/tab switches or you get duplicated labels.
 - Hydration: anything random must be deterministic across server/client (see the seeded PRNG in `app/quiz/view.tsx`).
+- Explorers start with **no selection**: render an onboarding panel with suggestions instead of preselecting the first item (see `AtlasView`). Keep selection in the URL (`?mode=&service=&region=`) via `history.replaceState` so views stay shareable.
+- Heatmap props are serializable on purpose: `format` is `"number" | "presence"`, `verticalLabels` for narrow columns, `unit` for tooltips/legend, and `floor` to normalize a narrow value band.
 
 ## Workflow
 
@@ -66,6 +70,16 @@ Verification checklist for any change:
 2. Boot the server and `curl` every route you touched (200 + expected content marker).
 3. If the in-app browser is available, check `document.documentElement.scrollWidth - innerWidth === 0` and zero console errors on the pages you changed.
 4. If data changed, confirm counts in `data/meta.json`.
+5. After pushing, confirm the `ci` run is green (`gh run list`, `gh run watch <id> --exit-status`).
+
+### Git & CI
+
+The repo is hosted at `origin` → `https://github.com/nranjan2code/azure-charts` (public, default branch `main`).
+
+- `.github/workflows/ci.yml`: on every push to `main` and every PR, runs `npm ci` + `npm run build`. A red run means the handoff is broken - fix before pushing again.
+- `.github/workflows/refresh.yml`: every 6 hours (and manual dispatch), runs the full price sweep and commits refreshed `data/` back to `main` as `azure-charts-bot`.
+- Actions are pinned to the v7 majors of `actions/checkout` / `actions/setup-node` (the v4 majors target deprecated Node 20). Keep them current.
+- Stage only the files you changed. The working tree may hold the user's in-flight work - never commit it on their behalf.
 
 ## Adding things
 

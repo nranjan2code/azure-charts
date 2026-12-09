@@ -13,6 +13,7 @@ export const PRIMARY_NAV: NavItem[] = [
 ];
 
 export const SECONDARY_NAV: NavItem[] = [
+  { href: "/pricing", label: "Pricing", desc: "Live SKU prices by service and region" },
   { href: "/presence", label: "Presence", desc: "Service availability across regions" },
   { href: "/sla", label: "SLA", desc: "Service level agreements at a glance" },
   { href: "/macro", label: "MacroState", desc: "The state of the cloud in aggregate" },

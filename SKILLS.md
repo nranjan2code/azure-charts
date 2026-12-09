@@ -14,7 +14,10 @@ A playbook of the concrete skills this project supports - how to use it, keep it
 | Check what a region offers | `/atlas` → Region lens | Search the region, read "priced services here", grouped services, family coverage |
 | Is service X in region Y? | `/atlas` → Region lens → "Is it available here?" | Type the service: green = available, otherwise nearest region + distance |
 | Nearest region for a missing service | `/atlas` → Region lens → "Service alternatives" | Table sorted by great-circle distance |
-| What goes with a service | `/atlas` → Service lens | Footprint, "Goes with" affinity cards, coverage gaps, overlap matrix |
+| What goes with a service | `/atlas` → Service lens | "Goes with" affinity cards, coverage gaps, footprint directory |
+| Compare without losing context | `/atlas` → "compare" on an affinity card | Intersection panel (overlap %, shared regions); Focus commits, Clear dismisses |
+| Follow a thread | `/atlas` | Click any affinity card or region tile, then use Back / the trail |
+| Live SKU pricing | `/pricing` | Pick a service + up to 4 regions; compare entry/median prices; filter meters |
 | Latest announcements | `/updates` | Filter by status/area/product, search text |
 | Previews / GA / retirements | `/lifecycle` | Board or timeline feed |
 | SLA of a service | `/sla` | Search or category filter; always verify at the linked official page |
@@ -22,6 +25,11 @@ A playbook of the concrete skills this project supports - how to use it, keep it
 | Big picture | `/macro` | Aggregate state + source ledger |
 
 Tip: `⌘K` (or `Ctrl+K`) opens the command palette everywhere; `/` focuses the Atlas spotlight.
+
+### Pricing explorer tips
+- Fewer regions = faster: each picked region is one live API query (capped at 4).
+- Big services (Virtual Machines, Storage) return up to 1,000 meters per region query - narrow with the meter filter or fewer regions.
+- The raw endpoint is inspectable: `curl "http://localhost:3000/api/prices?service=Azure%20Kubernetes%20Service&region=eastus"`.
 
 ---
 
@@ -116,6 +124,8 @@ Curated data is surfaced with an explicit "curated" badge - keep it that way.
 | Heatmap labels unreadable | too many narrow columns | `verticalLabels`, `colLabelEvery`, or fewer columns |
 | Chips show duplicate labels | "All" button + an option with the same label | `showAll={false}` or drop the duplicate option |
 | Quiz hydration mismatch | `Math.random()` during render | Use the seeded PRNG (already done) |
+| Pricing page shows no meters | no public price list for that service/region, or upstream API unreachable | Try another region; hit `/api/prices?...` directly to see the error |
+| Heat map labels truncated | too many narrow columns | Use `verticalLabels` / `colLabelEvery`, or filter regions |
 
 ---
 
@@ -124,7 +134,7 @@ Curated data is surfaced with an explicit "curated" badge - keep it that way.
 ```bash
 npm run build
 npm start -- --port 3100 &
-for r in / /updates /overview /heatmap /atlas /lifecycle /regions /presence /learning /solutions /perspectives /sla /macro /quiz /about; do
+for r in / /updates /overview /heatmap /atlas /lifecycle /regions /presence /learning /solutions /perspectives /sla /macro /quiz /about /pricing; do
   curl -s -o /dev/null -w "%{http_code} $r\n" "http://localhost:3100$r"
 done
 ```
