@@ -53,7 +53,7 @@ curl -X POST -H "Authorization: Bearer $REFRESH_TOKEN" \
 curl http://localhost:3000/api/refresh                             # current ledger (GET)
 ```
 
-Scheduled options: GitHub Actions workflow `.github/workflows/refresh.yml` (every 6h, commits snapshots) or cron `0 */6 * * * cd /path && npm run refresh`.
+Scheduled options: this repo's GitHub Actions workflow `.github/workflows/refresh.yml` (every 6h on `main`, commits snapshots as `azure-charts-bot`; run it on demand with `gh workflow run refresh-data`) or cron `0 */6 * * * cd /path && npm run refresh`.
 
 **Verify:** `data/meta.json` - every source `status: "ok"`, counts non-zero (except Status incidents, which is legitimately 0 when Azure is healthy).
 
@@ -140,3 +140,14 @@ done
 ```
 
 In a browser: no console errors, `scrollWidth === innerWidth` on each page, and one interaction per page (filter, drawer, lens switch, quiz answer).
+
+Then ship it and confirm CI:
+
+```bash
+git add <only the files you changed>
+git commit -m "feat: ..."
+git push
+gh run watch "$(gh run list --limit 1 --json databaseId --jq '.[0].databaseId')" --exit-status
+```
+
+`ci.yml` runs `npm ci` + `npm run build` on every push and PR - don't call a handoff done until that run is green. Never stage unrelated files: the working tree can contain the user's in-flight work.

@@ -1,9 +1,9 @@
 # HANDOVER.md
 
 **Project:** Azure Charts - an open replica of azurecharts.com
-**Location:** `/Users/nisheethranjan/Azure`
+**Location:** `/Users/nisheethranjan/Azure` · GitHub: [nranjan2code/azure-charts](https://github.com/nranjan2code/azure-charts)
 **Handover date:** 2026-12-09
-**State:** feature-complete and building green. All 16 routes verified (`npm run build` + route smoke tests + browser interaction checks with zero console errors). Committed on `main` (initial commit `8e7b405`).
+**State:** feature-complete, building green, and CI-green on GitHub (`ci` workflow runs `npm ci` + `npm run build` on every push and PR). All 16 routes verified (`npm run build` + route smoke tests + browser interaction checks with zero console errors). Hosted on `main` at `origin` (initial commit `8e7b405`).
 
 ---
 
@@ -65,20 +65,21 @@ One dataset is intentionally **not** snapshotted: SKU-level prices on `/pricing`
 - **Customer Stories and the Bot** from the original were not replicated.
 - **`/api/refresh`** runs the pipeline synchronously - fine for self-hosting; on serverless it needs a background job plus revalidation.
 - **Pricing explorer** compares at most 4 regions and shows one 1,000-meter page per region query; it needs network access to the Retail Prices API for live detail.
-- **No automated test suite** yet: verification is build + route smoke tests + browser checks.
+- **No automated test suite** yet: verification is `npm run build` (also enforced by the `ci` workflow on every push/PR) + route smoke tests + browser checks.
 
 ## 6. Suggested next steps
 
 1. Cost estimator on `/pricing`: pick a SKU meter + quantity/hours → monthly estimate, with reservation-term toggles (the API already returns `type` and `reservationTerm`).
 2. World map for Regions using the existing coordinates.
-2. Store per-region minimum prices to color presence by price level.
-3. Customer stories source (Microsoft customer stories API/RSS) if it becomes accessible.
-4. Playwright smoke tests for the 15 routes.
-5. URL state for every explorer filter (Atlas already does it).
-6. Incremental price scans via an `effectiveStartDate` watermark if the API supports filtering by date.
+3. Store per-region minimum prices to color presence by price level.
+4. Customer stories source (Microsoft customer stories API/RSS) if it becomes accessible.
+5. Playwright smoke tests for the 16 routes, wired into `ci.yml`.
+6. URL state for every explorer filter (Atlas already does it).
+7. Incremental price scans via an `effectiveStartDate` watermark if the API supports filtering by date.
 
 ## 7. Deployment
 
+- **Repository & CI:** code lives at https://github.com/nranjan2code/azure-charts on `main`. `ci.yml` builds every push/PR; `refresh.yml` sweeps prices and commits refreshed snapshots every 6 hours (or via `gh workflow run refresh-data`).
 - **Recommended:** self-host on any Node host. Set `REFRESH_TOKEN`, schedule `npm run refresh` (cron or the bundled GitHub Actions workflow), and serve with `npm start`.
 - **Vercel:** static/ISR pages work as-is; keep refresh outside the request path (the workflow commits snapshots, or call `/api/refresh?only=updates` within the duration limit).
 
