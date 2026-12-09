@@ -34,7 +34,7 @@ export default function AboutPage() {
       <PageHeader
         eyebrow="About this project"
         title="What is Azure Charts?"
-        desc="A clarity-focused experience for Azure cloud exploration - an open replica of azurecharts.com built around live, refreshable public data."
+        desc="A clarity-focused experience for Azure cloud exploration, built around live, refreshable public data."
       />
       <div className="mx-auto grid max-w-[1400px] gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[1.55fr_1fr]">
         <div className="space-y-4">

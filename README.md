@@ -1,6 +1,6 @@
 # Azure Charts
 
-**A live, clarity-focused explorer for the Microsoft Azure cloud** - an open replica of [azurecharts.com](https://azurecharts.com), rebuilt as a self-hostable Next.js app on top of refreshable public data.
+**A live, clarity-focused explorer for the Microsoft Azure cloud** - a self-hostable Next.js dashboard built on refreshable public data.
 
 [![CI](https://github.com/nranjan2code/azure-charts/actions/workflows/ci.yml/badge.svg)](https://github.com/nranjan2code/azure-charts/actions/workflows/ci.yml)
 [![refresh-data](https://github.com/nranjan2code/azure-charts/actions/workflows/refresh.yml/badge.svg)](https://github.com/nranjan2code/azure-charts/actions/workflows/refresh.yml)
@@ -122,7 +122,5 @@ components/ (shell, UI kit, SVG charts, explorer kit)   lib/ (types, analytics, 
 - [`HANDOVER.md`](HANDOVER.md) - current state, decisions, known limitations, next steps
 
 ## Notes
-
-Inspired by [azurecharts.com](https://azurecharts.com) by Aleksei Polkovnikov. This is an independent, unaffiliated replica for exploration and learning.
 
 Not affiliated with Microsoft. Azure, Microsoft Learn and related marks belong to Microsoft Corporation. Prices and SLAs are indicative - always verify against official sources.
